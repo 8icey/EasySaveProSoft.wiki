@@ -216,3 +216,82 @@ Files matching the criteria are encrypted using an external CryptoService (e.g.,
 
 The user is notified once the encryption completes successfully.
 
+# Class Diagram 
+
+![bLPjJzim4FxUNv6FdKR_G3GX82qQg314A_WmJPMR727WsfNjz4NJ_llEiUFOJie67wZZUspVFVVSsHTI4Q7g3Htbb4YPN97ylTxUydNoUvJWtoIv9nj84wb4nKexjU2roE61gDV8i2IY13LaE6vn4xEv7jlfEP7AJ4w9Ge3-lwmsrZnfVhucimFajOBnbpJPyQgmipVoYT2gqBDhpgcTNR](https://github.com/user-attachments/assets/97f2f2f6-2780-443c-a01f-b8d1dbbe8565)
+
+
+🔍 Summary of the Diagram
+This class diagram illustrates the internal architecture of the EasySave 2.0 backup software. It highlights how the WPF-based front-end interacts with the core models and services developed originally in the console version (reused as libraries).
+
+The system follows the MVVM (Model-View-ViewModel) architecture and integrates backup scheduling, encryption, extension filtering, progress feedback, and localization.
+
+📂 Key Components
+🧠 Models
+BackupJob
+Represents an individual backup task, supporting Full and Differential types. Handles validation, execution, and optional encryption for selected extensions.
+
+BackupManager
+Manages a collection of BackupJob instances, allowing addition, deletion, and sequential execution. Used by the ViewModel to coordinate logic.
+
+CryptoService
+Encrypts files using a defined method. Called during job execution when file extensions match.
+
+Logger
+Logs file activity (including encryption time) and errors.
+
+JsonHandler
+Loads and saves the list of backup jobs and encrypted extensions in JSON format.
+
+🎯 ViewModels
+BackupJobsViewModel
+Core logic behind the BackupJobs UI. Binds job creation, deletion, execution, and live progress updates. Also integrates with the service layer (BackupManager, CryptoService).
+
+SettingsViewModel
+Handles the settings logic, including managing file extensions to encrypt and switching UI language.
+
+MainViewModel
+Switches between different views inside the main window (Settings, Backup Jobs).
+
+🖱️ UI Controls
+MainWindow
+Main WPF container. Displays the sidebar and hosts either the BackupJobsView or SettingsView.
+
+BackupJobsView
+Visual interface for managing and executing backup jobs. Displays the list of jobs, creation inputs, and a progress bar.
+
+SettingsView
+Allows users to manage encrypted extensions and switch languages via dropdown.
+
+🧩 Utility
+RelayCommand
+Implements ICommand interface for MVVM command bindings (e.g., CreateJob, ExecuteJob).
+
+WpfLanguageService
+Provides runtime translation of UI strings based on language selected. Notifies bindings to trigger updates.
+
+🔁 Relationships
+BackupJobsViewModel depends on BackupManager, RelayCommand, and BackupJob.
+
+BackupManager aggregates multiple BackupJob instances.
+
+BackupJob uses CryptoService, Logger, and reads the encryption settings via JsonHandler.
+
+SettingsViewModel and SettingsView both interact with WpfLanguageService.
+
+MainViewModel switches views (SettingsViewModel, BackupJobsViewModel).
+
+MainWindow contains SettingsView and BackupJobsView.
+
+📌 Noteworthy Enhancements in v2.0
+UI Progress Feedback
+Real-time updates with file size and estimated time during backup.
+
+Encryption Control
+Files are conditionally encrypted based on extension settings.
+
+Language Switching
+Seamless language updates without restarting the app.
+
+Software Detection
+Blocks backup execution if a defined application (e.g., Calculator) is running.
