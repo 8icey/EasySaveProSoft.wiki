@@ -158,7 +158,7 @@ Sequential backup jobs respect block conditions to avoid conflict with user envi
 
 
 
-#🔄 EasySave 2.0 – Sequence Diagrams
+# 🔄 Sequence Diagrams
 This section documents the core user interactions and backend communications within EasySave 2.0, which is built with a WPF GUI and follows MVVM architecture.
 
 ## 1. 🗑️ Delete Backup Job
