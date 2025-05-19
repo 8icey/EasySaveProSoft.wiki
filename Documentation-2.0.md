@@ -155,3 +155,64 @@ The software checks for any blocked programs (e.g., Calculator) and stops execut
 
 Sequential backup jobs respect block conditions to avoid conflict with user environments.
 
+
+
+
+#🔄 EasySave 2.0 – Sequence Diagrams
+This section documents the core user interactions and backend communications within EasySave 2.0, which is built with a WPF GUI and follows MVVM architecture.
+
+## 1. 🗑️ Delete Backup Job
+![seq1](https://github.com/user-attachments/assets/c94d2d7e-d919-4c53-bce8-d73614f5d50f)
+
+Explanation
+The user initiates a request to delete a backup job.
+
+The BackupJobsViewModel forwards the request to the BackupManager.
+
+After deletion, the UI is refreshed to reflect the updated job list.
+
+## 2. 🚀 Run All Backup Jobs (with software check)
+
+![seq2](https://github.com/user-attachments/assets/2d6b0988-bc90-41ae-8e02-cf244428f884)
+Explanation
+
+The user requests to run all backup jobs sequentially.
+
+Before executing each job, the system checks whether any blocked software is currently running.
+
+If such software is detected, the system halts execution and shows an alert.
+
+Otherwise, each job is executed, and the UI displays the backup progress.
+
+## 3. ▶️ Run One Backup Job (with software check)
+![seq3](https://github.com/user-attachments/assets/5e3dcae4-e4a9-4915-8f4a-a4a33af4d23d)
+
+Explanation
+The user selects and executes a specific backup job.
+
+The system checks for blocked software before proceeding.
+
+If clear, the job executes and progress is shown in the UI.
+
+If blocked software is detected, an alert is displayed and execution is cancelled.
+
+## 4. ⚙️ Modify Encryption Extensions
+![seq4](https://github.com/user-attachments/assets/f8c46981-fff2-4b79-bc0e-8f894541e0ff)
+
+Explanation
+The user accesses the settings interface to add or remove file extensions that should be encrypted during backups.
+
+These preferences are saved using a JSON handler.
+
+Upon saving, the system confirms the operation to the user.
+
+## 5. 🔐 File Encryption in Backup Job
+![seq5](https://github.com/user-attachments/assets/9d1c2b14-8d44-4181-a6fa-b67f7ce5f343)
+
+Explanation
+During job execution, each file is checked for eligible extensions.
+
+Files matching the criteria are encrypted using an external CryptoService (e.g., CryptoSoft).
+
+The user is notified once the encryption completes successfully.
+
