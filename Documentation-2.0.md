@@ -221,8 +221,6 @@ The user is notified once the encryption completes successfully.
 ![bLPjJzim4FxUNv6FdKR_G3GX82qQg314A_WmJPMR727WsfNjz4NJ_llEiUFOJie67wZZUspVFVVSsHTI4Q7g3Htbb4YPN97ylTxUydNoUvJWtoIv9nj84wb4nKexjU2roE61gDV8i2IY13LaE6vn4xEv7jlfEP7AJ4w9Ge3-lwmsrZnfVhucimFajOBnbpJPyQgmipVoYT2gqBDhpgcTNR](https://github.com/user-attachments/assets/97f2f2f6-2780-443c-a01f-b8d1dbbe8565)
 
 
-## 🔍 Summary of the Diagram
-This class diagram illustrates the internal architecture of the EasySave 2.0 backup software. It highlights how the WPF-based front-end interacts with the core models and services developed originally in the console version (reused as libraries).
 
 ## 🔍 Summary of the Diagram
 This class diagram illustrates the internal architecture of the EasySave 2.0 backup software. It highlights how the WPF-based front-end interacts with the core models and services developed originally in the console version (reused as libraries).
