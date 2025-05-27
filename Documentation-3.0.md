@@ -612,3 +612,57 @@ Includes the classes:
 - Built-in support for **remote control**, **network sensitivity**, and **language switching**.
 - MVVM-friendly design using `RelayCommand` and `ObservableCollection`.
 
+
+
+# 🔮 EasySave v4.0 – Future Evolution Proposals
+
+During the design of version 3.0, several strategic directions for future releases were identified. Below is a list of possible enhancements for version 4.0, with an analysis of their expected customer benefit versus required development time.
+
+---
+
+## 🧭 Feature Proposals
+
+### 1. 🌍 Full Internationalization (i18n)
+**Description**: Support additional languages beyond English and French (e.g., Spanish, German, Arabic, Mandarin).
+- **Customer Benefit**: 🌟🌟🌟🌟
+- **Development Time**: ⏳⏳
+- **Notes**: Most of the WPF infrastructure is already in place. Needs translation files and possibly RTL support for some languages.
+
+---
+
+### 2. 📦 Cloud Storage Integration
+**Description**: Allow backups to be stored in cloud services like Google Drive, Dropbox, or OneDrive.
+- **Customer Benefit**: 🌟🌟🌟🌟🌟
+- **Development Time**: ⏳⏳⏳⏳
+- **Notes**: Requires API integrations and handling cloud auth (OAuth2). Adds great portability and redundancy.
+
+---
+
+### 3. 📈 Historical Analytics Dashboard
+**Description**: View backup history, storage usage trends, success rates, job durations in a chart-based dashboard.
+- **Customer Benefit**: 🌟🌟🌟
+- **Development Time**: ⏳⏳
+- **Notes**: Can use existing logs. Requires a UI component (charts) and aggregation logic.
+
+---
+
+### 4. 📲 Mobile Companion App (Optional)
+**Description**: Allow users to receive push notifications and monitor job statuses from a mobile app (read-only).
+- **Customer Benefit**: 🌟🌟🌟🌟
+- **Development Time**: ⏳⏳⏳⏳⏳
+- **Notes**: Involves API/server work + mobile frontend (Android/iOS). Highly engaging for advanced users or admins.
+
+---
+
+## 📊 Summary Table
+
+| Feature                           | Customer Value | Dev Time | Notes                                     |
+|----------------------------------|----------------|----------|-------------------------------------------|
+| Full Language Support            | 🌟🌟🌟🌟         | ⏳⏳       | Uses existing infra, needs translations    |
+| Cloud Backup (Drive, Dropbox)    | 🌟🌟🌟🌟🌟        | ⏳⏳⏳⏳    | OAuth + SDKs, adds huge value              |
+| Backup Analytics Dashboard       | 🌟🌟🌟           | ⏳⏳       | Visualization of trends, uses log data     |
+| Mobile Notification & Status App | 🌟🌟🌟🌟         | ⏳⏳⏳⏳⏳  | Push notifications + read-only monitoring  |
+
+---
+
+✅ We recommend starting with **Full Language Support** and the **Dashboard**, as they are fast to implement and offer broad user impact.
