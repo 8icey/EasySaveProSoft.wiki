@@ -1,3 +1,72 @@
+# 🚀 EasySave Version 3.0 – Feature Overview
+
+## 🔄 Description of New Features
+
+Version 3.0 introduces a major evolution of the EasySave backup software, focused on performance, control, and flexibility. The following improvements and features have been added:
+
+### 1. 🔁 Parallel Backups
+Backup jobs now execute in **parallel**, replacing the old sequential or optional concurrent execution models.
+
+### 2. 🗂 Priority File Management
+Files with user-defined **priority extensions** are always backed up first across all jobs. No non-priority file is transferred while any priority file is still pending.
+
+### 3. 🚫 Large File Transfer Limitation
+To avoid **bandwidth saturation**, two large files (size > *n* kB) cannot be transferred simultaneously. This threshold is configurable.
+
+- Smaller files may still transfer in parallel.
+- The priority file rule still applies.
+
+### 4. 🎛 Real-Time Job Interaction
+Each backup job can now be **paused**, **resumed**, or **stopped**:
+- **Pause** occurs after the current file finishes.
+- **Stop** interrupts immediately.
+- Progress (in %) is updated in real time for each job.
+
+### 5. 🧠 Blocked Software Detection
+If predefined software (e.g., Calculator) is detected running:
+- All ongoing file transfers are temporarily **paused**.
+- Resumed automatically once the blocked application is closed.
+
+### 6. 🌐 Remote Console
+A new **remote monitoring console** allows users to:
+- Track backup job progress in real time.
+- Issue commands (Pause / Resume / Stop) remotely.
+
+✅ Built with **WPF** and **.NET Core** using **socket communication**.
+
+### 7. 🔐 Single-Instance Application
+The application enforces a **single instance** per machine to prevent conflicts or data corruption.
+
+### 8. 🌐 Network Load Monitoring
+If network traffic exceeds a threshold:
+- The number of parallel backup jobs is **automatically reduced**.
+- Helps avoid congestion and maintain performance.
+
+---
+
+## 📊 Version Comparison Table
+
+| **Function**                                   | **Version 1.0**     | **Version 1.1**     | **Version 2.0**     | **Version 3.0**                        |
+|------------------------------------------------|----------------------|----------------------|----------------------|----------------------------------------|
+| Graphical user interface                        | Console              | Console              | WPF                  | WPF                                    |
+| Multi-language                                  | English and French   | English and French   | English and French   | English and French                     |
+| Backup jobs                                     | Limited to 5         | Limited to 5         | Unlimited            | Unlimited                              |
+| Daily log file                                  | JSON only            | JSON, XML            | JSON, XML            | JSON, XML + encryption time            |
+| Pause/resume individual jobs                    | No                   | No                   | No                   | Yes                                    |
+| Status file                                     | Yes                  | Yes                  | Yes                  | Yes                                    |
+| Type of backup operation                        | Concurrent/Sequential| Concurrent/Sequential| Concurrent/Sequential| **Parallel**                            |
+| Stop if software detected                       | No                   | No                   | Yes (block start)    | **Yes (pause all transfers)**         |
+| External CryptoSoft encryption                  | No                   | No                   | Yes                  | Yes                                    |
+| Priority file management                        | No                   | No                   | No                   | **Yes (with queue handling)**          |
+| Large file concurrency limitation               | No                   | No                   | No                   | **Yes**                                |
+| Remote display interface                        | No                   | No                   | No                   | **Yes**                                |
+| Single-instance application                     | No                   | No                   | No                   | **Yes**                                |
+| Monitoring of network load                      | No                   | No                   | No                   | **Yes (auto reduce parallel jobs)**    |
+
+
+
+
+
 # Activity Diagram: EasySave 3.0
 ![activity3](https://github.com/user-attachments/assets/c2c181df-e143-4ae4-a46e-647abd0eff10)
 
